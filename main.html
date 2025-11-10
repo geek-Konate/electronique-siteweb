@@ -1,0 +1,2979 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anon - eCommerce website</title>
+    <link
+      rel="shortcut icon"
+      href="./assets/images/logo/favicon.ico"
+      type="image/x-icon"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <!-- IMPORTATIONS TAILWINDCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FONT DE POLICES -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        max-width: 100%;
+      }
+      .sticky-container {
+        position: relative; /* Nécessaire pour le sticky */
+        min-height: 100vh; /* Donne de l'espace pour scroll */
+      }
+      .sticky-sidebar {
+        position: sticky;
+        top: 20px;
+        height: fit-content;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+      }
+
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      @media (max-width: 768px) {
+        .user-actions {
+          position: fixed;
+          top: auto;
+          left: 0;
+          bottom: 0px;
+          padding: 20px;
+          background-color: white;
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          box-shadow: 0px -2px 15px rgb(0, 0, 0.15);
+          z-index: 1000;
+          border-top: 1px solid #e5e7eb;
+        }
+
+        body {
+          padding-bottom: 80px; /* Espace pour le menu fixed */
+        }
+      }
+      .dropdown-content {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+      }
+
+      .dropdown:hover .dropdown-content {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      /* Animation pour le menu mobile */
+      .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease;
+      }
+
+      .mobile-menu.open {
+        max-height: 1000px;
+      }
+      body {
+        overflow-x: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="newsletter-section">
+      <div
+        class="newsletter-modal fixed flex w-fit inset-0 bg-opacity-50 bg-slate-50 shadow-2xl rounded-lg border border-solid top-[50%] left-[50%] transform -translate-x-1/2 -translate-y-1/2 opacity-0 visible"
+        id="modal"
+      >
+        <img
+          class="w-[400px] h-[400px] object-cover"
+          src="assets/images/newsletter.png"
+          alt="newsletter"
+          width="400"
+          height="400"
+        />
+        <div class="px-14 py-20 relative">
+          <h1 class="font-poppins font-bold mb-1 text-center text-xl">
+            Subscribe Newsletter.
+          </h1>
+          <p class="mb-2 text-center text-[#400]">
+            Subscribe the Anon to get latest products and discount update.
+          </p>
+          <form>
+            <input
+              type="email"
+              id="mail"
+              placeholder="Email Adress"
+              class="w-full p-2 border-2 outline-none rounded-lg"
+            />
+          </form>
+          <button
+            class="p-4 flex bg-violet-700 text-white font-bold rounded justify-center items-center hover:rotate-[-10deg] duration-300"
+          >
+            SUBSCRIBE
+          </button>
+          <ion-icon
+            name="close-outline"
+            class="bg-violet-500 p-3 text-white font-bold rounded-full absolute top-[-2] right-[-2] cursor-pointer"
+            id="closeLogin"
+          ></ion-icon>
+        </div>
+      </div>
+      <!--La notification-->
+      <div
+        class="notice flex gap-3 shadow border w-fit p-1 absolute bottom-2 left-1 opacity-0 visible"
+        id="notice"
+      >
+        <div class="border-2 flex justify-center items-center">
+          <img
+            src="assets/images/products/jewellery-1.jpg"
+            alt="jewellery-1"
+            class="w-[60px] h-[60px] mx-2 object-cover"
+          />
+        </div>
+        <div class="data_notice relative p-2">
+          <h3 class="mb-2">Someone in new just bought</h3>
+          <p class="font-bold">Rose Gold Earrings</p>
+          <p>2 Minutes ago</p>
+          <ion-icon
+            name="close-outline"
+            class="font-bold rounded-full absolute top-[0] right-[0] cursor-pointer size-5"
+            id="closeNotice"
+          ></ion-icon>
+        </div>
+      </div>
+    </section>
+    <!--Apps bar-->
+    <section class="app-bar">
+      <div class="bg-white border-gray-200 shadow-md border-b-2 py-2">
+        <div class="container mx-auto px-16">
+          <div
+            class="flex flex-col md:flex-row justify-between items-center gap-3"
+          >
+            <div class="social__nework flex gap-3">
+              <a
+                href="#"
+                class="bg-blue-500 hover:bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center transition-all duration-300 hover-lift"
+              >
+                <ion-icon name="logo-facebook" class="text-sm"></ion-icon>
+              </a>
+              <a
+                href="#"
+                class="bg-blue-400 hover:bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center transition-all duration-300 hover-lift"
+                aria-label="Twitter"
+              >
+                <ion-icon name="logo-twitter" class="text-sm"></ion-icon>
+              </a>
+              <a
+                href="#"
+                class="bg-pink-500 hover:bg-pink-600 text-white rounded-full w-8 h-8 flex items-center justify-center transition-all duration-300 hover-lift"
+                aria-label="Instagram"
+              >
+                <ion-icon name="logo-instagram" class="text-sm"></ion-icon>
+              </a>
+            </div>
+            <p class="text-[13px] text-[#222]">
+              FREE SHIPPING THIS WEEK ORDER OVER - $55
+            </p>
+            <div class="gap-3 flex">
+              <select
+                name=""
+                id="select"
+                class="text-sm border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-violet-500 bg-white"
+              >
+                <option value="USD">USD</option>
+                <option value="EURO">EURO</option>
+              </select>
+              <select
+                name=""
+                id="select"
+                class="text-sm border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-violet-500 bg-white"
+              >
+                <option value="Français">Français</option>
+                <option value="English">English</option>
+                <option value="Spanish">Spanish</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--Header-->
+      <header class="header py-6">
+        <div class="mx-auto px-16">
+          <div
+            class="flex flex-col md:flex-row justify-between items-center gap-6"
+          >
+            <div class="logo">
+              <h1
+                class="font-poppins text-3xl font-bold text-gray-900 uppercase tracking-tight"
+              >
+                Elite PC
+              </h1>
+            </div>
+
+            <form action="" class="w-full md:w-1/2 relative" role="search">
+              <input
+                type="text"
+                placeholder="What are you looking for..."
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-200"
+              />
+              <button
+                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-violet-600 transition-colors duration-200"
+              >
+                <ion-icon class="text-xl" name="search-outline"></ion-icon>
+              </button>
+            </form>
+            <div class="user-actions flex gap-4">
+              <button
+                class="text-gray-600 hover:text-violet-600 transition-colors duration-200 p-2 rounded-full hover:bg-gray-100"
+                aria-label="User account"
+              >
+                <ion-icon name="person-outline" class="text-2xl"></ion-icon>
+              </button>
+              <button
+                class="text-gray-600 hover:text-violet-600 transition-colors duration-200 p-2 rounded-full hover:bg-gray-100"
+                aria-label="Wishlist"
+              >
+                <ion-icon name="heart-outline" class="text-2xl"></ion-icon>
+              </button>
+              <button
+                class="text-gray-600 hover:text-violet-600 transition-colors duration-200 p-2 rounded-full hover:bg-gray-100 relative"
+                aria-label="Shopping cart"
+              >
+                <ion-icon name="bag-handle-outline" class="text-2xl"></ion-icon>
+                <span
+                  class="absolute -top-1 -right-1 bg-violet-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                >
+                  0
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+    </section>
+    <!--La section des navigation-->
+
+    <!--========Categories-->
+    <section class="categorie">
+      <div class="mx-auto">
+        <div class="categorie__section w-full px-20">
+          <div
+            class="hidden md:flex items-center justify-center border p-2 space-x-8 gap-20 relative"
+          >
+            <a href="#" class="text-gray-700 hover:text-indigo-600 font-medium"
+              >Home</a
+            >
+            <div class="dropdown relative">
+              <button
+                class="text-gray-700 hover:text-indigo-600 font-medium flex items-center"
+              >
+                Catégories <i class="fas fa-chevron-down ml-1 text-xs"></i>
+              </button>
+              <!--Colonne1-->
+              <div
+                class="dropdown-content absolute top-full left-0 w-fit bg-white shadow-xl rounded-lg z-50 p-5 flex justify-between items-start gap-32 mt-2"
+              >
+                <div>
+                  <h3 class="font-bold text-gray-800 mb-3 border-b pb-2">
+                    Électronique
+                  </h3>
+                  <ul class="space-y-2">
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Materiele</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Desktop</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Laptop</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Camera</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Tablet</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Headphone</a
+                      >
+                    </li>
+                  </ul>
+                  <div class="mt-4">
+                    <a href="#">
+                      <img
+                        src="./assets/images/electronics-banner-1.jpg"
+                        width="200"
+                        alt="headphone collection"
+                        class="rounded-lg"
+                      />
+                    </a>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="font-bold text-gray-800 mb-3 border-b pb-2">
+                    Électronique
+                  </h3>
+                  <ul class="space-y-2">
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Smart Watch</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Smart TV</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Keyboard</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Mouse</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Microphone</a
+                      >
+                    </li>
+                  </ul>
+                  <div class="mt-4">
+                    <a href="#">
+                      <img
+                        src="./assets/images/electronics-banner-2.jpg"
+                        width="200"
+                        alt="mouse collection"
+                        class="rounded-lg"
+                      />
+                    </a>
+                  </div>
+                </div>
+                <!--2-->
+                <div>
+                  <h3 class="font-bold text-gray-800 mb-3 border-b pb-2">
+                    Mode Homme
+                  </h3>
+                  <ul class="space-y-2">
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Formal</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Casual</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Sports</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" clas<!-- Autres liens -->
+                        <a
+                          href="#"
+                          class="text-gray-700 hover:text-indigo-600 font-medium"
+                          >Blog</a
+                        >
+                        <a
+                          href="#"
+                          class="text-gray-700 hover:text-indigo-600 font-medium"
+                          <a
+                        >
+                          Hot Offers</a
+                        ></a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Sunglasses</a
+                      >
+                    </li>
+                  </ul>
+                  <div class="mt-4">
+                    <a href="#">
+                      <img
+                        src="./assets/images/mens-banner.jpg"
+                        width="200"
+                        alt="men's fashion"
+                        class="rounded-lg"
+                      />
+                    </a>
+                  </div>
+                </div>
+                <!-- Colonne 3: Mode Femme -->
+                <div>
+                  <h3 class="font-bold text-gray-800 mb-3 border-b pb-2">
+                    Mode Femme
+                  </h3>
+                  <ul class="space-y-2">
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Formal</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Casual</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Perfume</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Cosmetics</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="text-gray-600 hover:text-indigo-600"
+                        >Bags</a
+                      >
+                    </li>
+                  </ul>
+                  <div class="mt-4">
+                    <a href="#">
+                      <img
+                        src="./assets/images/womens-banner.jpg"
+                        width="200"
+                        alt="women's
+                    fashion"
+                        class="rounded-lg"
+                      />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <a href="#" class="text-gray-700 hover:text-indigo-600 font-medium"
+              >Blog</a
+            >
+            <a href="#" class="text-gray-700 hover:text-indigo-600 font-medium"
+              >Hot Offers</a
+            >
+          </div>
+          <!-- Autres liens -->
+        </div>
+      </div>
+    </section>
+
+    <section class="pub pt-10">
+      <div class="w-full overflow-x-auto scrollbar-hide">
+        <div class="flex space-x-6">
+          <div class="pub_container relative w-full h-96 py-6 flex-shrink-0">
+            <img
+              src="./assets/images/banner-1.jpg"
+              alt="banner1"
+              class="w-full h-full object-cover rounded-xl px-16"
+            />
+
+            <div
+              class="data__container absolute top-0 w-full h-full flex items-center border-2"
+            >
+              <div class="data px-20 md:px-16 lg:px-40 max-width[400px]">
+                <h3 class="text-sm lg:text-xl text-violet-600 mb-2">
+                  Tranding Accessoires
+                </h3>
+                <h1
+                  class="text-sm lg:text-3xl text-black font-bold leading-[1.1] m-0"
+                >
+                  Modern <br />
+                  SUNGLASSES
+                </h1>
+                <p class="text-[#222] m-0">starting at $ 20.00</p>
+                <button
+                  class="bg-violet-600 hover:bg-violet-700 text-white my-2 px-8 py-3 rounded-lg font-semibold transition duration-300"
+                >
+                  Shop Now
+                </button>
+              </div>
+            </div>
+          </div>
+          <!--banner2-->
+          <div class="pub_container relative w-full h-96 py-6 flex-shrink-0">
+            <img
+              src="./assets/images/banner-2.jpg"
+              alt="banner1"
+              class="w-full h-full object-cover rounded-xl px-16"
+            />
+
+            <div
+              class="data__container absolute top-0 w-full h-full flex items-center"
+            >
+              <div class="data px-20 md:px-16 lg:px-40">
+                <h3 class="text-sm lg:text-xl text-violet-600 mb-2">
+                  Summer Collection
+                </h3>
+                <h1
+                  class="text-sm lg:text-3xl text-black font-bold leading-[1.1] m-0"
+                >
+                  New <br />
+                  ARRIVALS
+                </h1>
+                <p class="text-[#222] m-0">starting at $ 20.00</p>
+                <button
+                  class="bg-violet-600 hover:bg-violet-700 text-white my-2 px-8 py-3 rounded-lg font-semibold transition duration-300"
+                >
+                  Shop Now
+                </button>
+              </div>
+            </div>
+          </div>
+          <!--banner3-->
+          <div class="pub_container relative w-full h-96 py-6 flex-shrink-0">
+            <img
+              src="./assets/images/banner-3.jpg"
+              alt="banner1"
+              class="w-full h-full object-cover rounded-xl px-16"
+            />
+
+            <div
+              class="data__container absolute top-0 w-full h-full flex items-center"
+            >
+              <div class="data px-20 md:px-16 lg:px-40">
+                <h3 class="text-sm lg:text-xl text-violet-600 mb-2">
+                  Limited Edition
+                </h3>
+                <h1
+                  class="text-sm lg:text-3xl text-black font-bold leading-[1.1] m-0"
+                >
+                  Exclusive <br />
+                  WATCHES
+                </h1>
+                <p class="text-[#222] m-0">starting at $ 20.00</p>
+                <button
+                  class="bg-violet-600 hover:bg-violet-700 text-white my-2 px-8 py-3 rounded-lg font-semibold transition duration-300"
+                >
+                  Shop Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full border-2 py-8">
+        <div
+          class="flex px- md:px-16 gap-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory"
+        >
+          <div
+            class="border-2 flex gap-3 p-1 shadow-2xl rounded-md pr-[40px] min-w-[320px] min-h[100px] relative"
+            px
+          >
+            <div class="w-[60px] h-[60px]">
+              <img
+                src="./assets/images/icons/bag.svg"
+                alt=""
+                class="bg-gray-100 border border-gray-200 p-1 rounded-lg"
+              />
+            </div>
+            <div class="data">
+              <h1 class="text-sm mb-2 font-bold text-gray-800">HAND BAG</h1>
+              <p class="text-sm text-red-500">Show All</p>
+            </div>
+            <p class="absolute top 0 right-0 px-1 text-gray-400">(89)</p>
+          </div>
+
+          <div
+            class="border-2 flex gap-3 p-1 shadow-2xl rounded-md pr-[40px] min-w-[320px] min-h[100px] relative"
+          >
+            <div class="w-[60px] h-[60px]">
+              <img
+                src="./assets/images/icons/hat.svg"
+                alt=""
+                class="bg-gray-100 border border-gray-200 p-1 rounded-lg"
+              />
+            </div>
+            <div class="data">
+              <h1 class="text-sm mb-2 font-bold text-gray-800">HAND BAG</h1>
+              <p class="text-sm text-red-500">Show All</p>
+            </div>
+            <p class="absolute top 0 right-0 px-1 text-gray-400">(89)</p>
+          </div>
+
+          <div
+            class="border-2 flex gap-3 p-1 shadow-2xl rounded-md pr-[40px] min-w-[320px] min-h[100px] relative"
+          >
+            <div class="w-[60px] h-[60px]">
+              <img
+                src="./assets/images/icons/glasses.svg"
+                alt=""
+                class="bg-gray-100 border border-gray-200 p-1 rounded-lg"
+              />
+            </div>
+            <div class="data">
+              <h1 class="text-sm mb-2 font-bold text-gray-800">HAND BAG</h1>
+              <p class="text-sm text-red-500">Show All</p>
+            </div>
+            <p class="absolute top 0 right-0 px-1 text-gray-400">(89)</p>
+          </div>
+
+          <div
+            class="border-2 flex gap-3 p-1 shadow-2xl rounded-md pr-[40px] min-w-[320px] min-h[100px] relative"
+          >
+            <div class="w-[60px] h-[60px]">
+              <img
+                src="./assets/images/icons/dress.svg"
+                alt=""
+                class="bg-gray-100 border border-gray-200 p-1 rounded-lg"
+              />
+            </div>
+            <div class="data">
+              <h1 class="text-sm mb-2 font-bold text-gray-800">HAND BAG</h1>
+              <p class="text-sm text-red-500">Show All</p>
+            </div>
+            <p class="absolute top 0 right-0 px-1 text-gray-400">(89)</p>
+          </div>
+
+          <div
+            class="border-2 flex gap-3 p-1 shadow-2xl rounded-md pr-[40px] min-w-[320px] min-h[100px] relative"
+          >
+            <div class="w-[60px] h-[60px]">
+              <img
+                src="./assets/images/icons/cosmetics.svg"
+                alt=""
+                class="bg-gray-100 border border-gray-200 p-1 rounded-lg"
+              />
+            </div>
+            <div class="data">
+              <h1 class="text-sm mb-2 font-bold text-gray-800">HAND BAG</h1>
+              <p class="text-sm text-red-500">Show All</p>
+            </div>
+            <p class="absolute top 0 right-0 px-1 text-gray-400">(89)</p>
+          </div>
+
+          <div
+            class="border-2 flex gap-3 p-1 shadow-2xl rounded-md pr-[40px] min-w-[320px] min-h[100px] relative"
+          >
+            <div class="w-[60px] h-[60px]">
+              <img
+                src="./assets/images/icons/coat.svg"
+                alt=""
+                class="bg-gray-100 border border-gray-200 p-1 rounded-lg"
+              />
+            </div>
+            <div class="data">
+              <h1 class="text-sm mb-2 font-bold text-gray-800">HAND BAG</h1>
+              <p class="text-sm text-red-500">Show All</p>
+            </div>
+            <p class="absolute top 0 right-0 px-1 text-gray-400">(89)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--flex-->
+    <section class="flex- w-full py-16">
+      <div class="container px-16 flex justify-between items-start">
+        <aside
+          class="shadow-md w-[300px] mb-5 border border-gray-600 sticky-sidebar"
+        >
+          <div class="div mb-6">
+            <h2
+              class="text-center font-bold text-gray-900 lg:text-xl text-sm my-2"
+            >
+              Category
+            </h2>
+            <div class="category">
+              <div
+                class="flex p-3 m-2 items-center border justify-start toggle-category"
+              >
+                <div class="flex gap-2 items-center justify-end">
+                  <img
+                    src="./assets/images/icons/jewelry.svg"
+                    alt="jewellery-1"
+                    class="w-7"
+                  />
+                  <h3 class="cursor-pointer text-xs lg:text-xl">Clothes</h3>
+                  <i
+                    class="ri-add-line flex-end ml-20 cursor-pointer hover:text-purple-300 duration-300"
+                  ></i>
+                </div>
+              </div>
+
+              <ul class="mx-5 flex-col items-start justify-start gap-1 hidden">
+                <li class="flex gap-1 w-full cursor-pointer justify-between">
+                  <span class="text-gray-700">Short</span>
+                  <span class="text-gray-700">300</span>
+                </li>
+                <li class="flex gap-1 w-full cursor-pointer justify-between">
+                  <span class="text-gray-700">Cable-USB</span>
+                  <span class="text-gray-700">8000f</span>
+                </li>
+                <li class="flex gap-1 w-full cursor-pointer justify-between">
+                  <span class="text-gray-700">Cable-UDMI</span>
+                  <span class="text-gray-700">10.000f</span>
+                </li>
+                <li class="flex gap-1 w-full cursor-pointer justify-between">
+                  <span class="text-gray-700">Cable-VGA</span>
+                  <span class="text-gray-700">3000F</span>
+                </li>
+                <li class="flex gap-1 w-full cursor-pointer justify-between">
+                  <span class="text-gray-700">Cable-ETHRTNET</span>
+                  <span class="text-gray-700">1000F</span>
+                </li>
+              </ul>
+            </div>
+            <!--Footwear-->
+            <div class="category">
+              <div
+                class="flex p-3 m-2 items-center border justify-start toggle-category"
+              >
+                <div class="flex gap-2 items-center justify-end">
+                  <img
+                    src="./assets/images/icons/jewelry.svg"
+                    alt="jewellery-1"
+                    class="w-7"
+                  />
+                  <h3 class="cursor-pointer text-xs lg:text-xl">Clothes</h3>
+                  <i
+                    class="ri-add-line flex-end ml-20 cursor-pointer hover:text-purple-300 duration-300"
+                  ></i>
+                </div>
+              </div>
+
+              <ul class="mx-5 flex-col items-start justify-start gap-1 hidden">
+                <li class="flex gap-1 w-full cursor-pointer justify-between">
+                  <span class="text-gray-700">Short</span>
+                  <span class="text-gray-700">300</span>
+                </li>
+                <li class="flex gap-1 w-full cursor-pointer justify-between">
+                  <span class="text-gray-700">Cable-USB</span>
+                  <span class="text-gray-700">8000f</span>
+                </li>
+                <li class="flex gap-1 w-full cursor-pointer justify-between">
+                  <span class="text-gray-700">Cable-UDMI</span>
+                  <span class="text-gray-700">10.000f</span>
+                </li>
+                <li class="flex gap-1 w-full cursor-pointer justify-between">
+                  <span class="text-gray-700">Cable-VGA</span>
+                  <span class="text-gray-700">3000F</span>
+                </li>
+                <li class="flex gap-1 w-full cursor-pointer justify-between">
+                  <span class="text-gray-700">Cable-ETHRTNET</span>
+                  <span class="text-gray-700">1000F</span>
+                </li>
+              </ul>
+            </div>
+            <!-- ====== CATEGORY 2: Processeurs ====== -->
+            <div class="category">
+              <div
+                class="flex p-3 m-2 items-center border justify-between cursor-pointer toggle-category"
+              >
+                <div class="flex gap-2 items-center">
+                  <img
+                    src="./assets/images/icons/tee.svg"
+                    alt="cpu"
+                    class="w-7"
+                  />
+                  <h3 class="text-xs lg:text-xl font-medium">Processeurs</h3>
+                </div>
+                <i
+                  class="ri-add-line text-lg hover:text-purple-400 duration-300"
+                ></i>
+              </div>
+
+              <ul class="mx-5 flex-col items-start justify-start gap-1 hidden">
+                <li
+                  class="flex justify-between w-full text-gray-700 cursor-pointer"
+                >
+                  <span>Intel i5-12400F</span><span>130.000F</span>
+                </li>
+                <li
+                  class="flex justify-between w-full text-gray-700 cursor-pointer"
+                >
+                  <span>AMD Ryzen 5 5600X</span><span>150.000F</span>
+                </li>
+                <li
+                  class="flex justify-between w-full text-gray-700 cursor-pointer"
+                >
+                  <span>Intel i7-13700K</span><span>250.000F</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ====== CATEGORY 3: Mémoire RAM ====== -->
+            <div class="category">
+              <div
+                class="flex p-3 m-2 items-center border justify-between cursor-pointer toggle-category"
+              >
+                <div class="flex gap-2 items-center">
+                  <img
+                    src="./assets/images/icons/watch.svg"
+                    alt="ram"
+                    class="w-7"
+                  />
+                  <h3 class="text-xs lg:text-xl font-medium">Mémoire RAM</h3>
+                </div>
+                <i
+                  class="ri-add-line text-lg hover:text-purple-400 duration-300"
+                ></i>
+              </div>
+
+              <ul class="mx-5 flex-col items-start justify-start gap-1 hidden">
+                <li
+                  class="flex justify-between w-full text-gray-700 cursor-pointer"
+                >
+                  <span>Corsair Vengeance 8Go DDR4</span><span>25.000F</span>
+                </li>
+                <li
+                  class="flex justify-between w-full text-gray-700 cursor-pointer"
+                >
+                  <span>Kingston Fury 16Go DDR4</span><span>40.000F</span>
+                </li>
+                <li
+                  class="flex justify-between w-full text-gray-700 cursor-pointer"
+                >
+                  <span>Crucial DDR5 32Go</span><span>95.000F</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ====== CATEGORY 4: Stockage ====== -->
+            <div class="category">
+              <div
+                class="flex p-3 m-2 items-center border justify-between cursor-pointer toggle-category"
+              >
+                <div class="flex gap-2 items-center">
+                  <img
+                    src="./assets/images/icons/dress.svg"
+                    alt="storage"
+                    class="w-7"
+                  />
+                  <h3 class="text-xs lg:text-xl font-medium">Stockage</h3>
+                </div>
+                <i
+                  class="ri-add-line text-lg hover:text-purple-400 duration-300"
+                ></i>
+              </div>
+
+              <ul class="mx-5 flex-col items-start justify-start gap-1 hidden">
+                <li
+                  class="flex justify-between w-full text-gray-700 cursor-pointer"
+                >
+                  <span>SSD Samsung 500Go</span><span>45.000F</span>
+                </li>
+                <li
+                  class="flex justify-between w-full text-gray-700 cursor-pointer"
+                >
+                  <span>Disque Dur 1To Seagate</span><span>35.000F</span>
+                </li>
+                <li
+                  class="flex justify-between w-full text-gray-700 cursor-pointer"
+                >
+                  <span>SSD NVMe 1To WD</span><span>70.000F</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ====== CATEGORY 5: Cartes Graphiques ====== -->
+            <div class="category">
+              <div
+                class="flex p-3 m-2 items-center border justify-between cursor-pointer toggle-category"
+              >
+                <div class="flex gap-2 items-center">
+                  <img
+                    src="./assets/images/icons/bag.svg"
+                    alt="gpu"
+                    class="w-7"
+                  />
+                  <h3 class="text-xs lg:text-xl font-medium">
+                    Cartes Graphiques
+                  </h3>
+                </div>
+                <i
+                  class="ri-add-line text-lg hover:text-purple-400 duration-300"
+                ></i>
+              </div>
+
+              <ul class="mx-5 flex-col items-start justify-start gap-1 hidden">
+                <li
+                  class="flex justify-between w-full text-gray-700 cursor-pointer"
+                >
+                  <span>NVIDIA RTX 3060</span><span>320px.000F</span>
+                </li>
+                <li
+                  class="flex justify-between w-full text-gray-700 cursor-pointer"
+                >
+                  <span>GTX 1660 Super</span><span>190.000F</span>
+                </li>
+                <li
+                  class="flex justify-between w-full text-gray-700 cursor-pointer"
+                >
+                  <span>Radeon RX 6600 XT</span><span>220.000F</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="w-[300px]">
+            <div
+              class="flex border py-6 border-gray-600 p-3 flex-col gap-3 w-[300px] flex-shrink-0 snap-start"
+            >
+              <h2 class="text-gra-900 text-sm font-bold">Best Seller</h2>
+              <div class="border-2 flex gap-3 p-1 rounded-md">
+                <div class="w-[60px] h-[60px]">
+                  <img
+                    src="./assets/images/products/watch-1.jpg"
+                    alt=""
+                    class="w-full h-full"
+                  />
+                </div>
+                <div>
+                  <h1 class="text-sm font-bold text-gray-800">
+                    Montre élégante
+                  </h1>
+                  <span>Accessoire</span>
+                  <div class="flex gap-3">
+                    <p class="text-sm text-red-500 font-bold">45.000f</p>
+                    <span class="text-sm text-gray-400 line-through"
+                      >50.000f</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-2 flex gap-3 p-1 rounded-md">
+                <div class="w-[60px] h-[60px]">
+                  <img
+                    src="./assets/images/products/belt.jpg"
+                    alt=""
+                    class="w-full h-full"
+                  />
+                </div>
+                <div>
+                  <h1 class="text-sm font-bold text-gray-800">
+                    Sac cuir premium
+                  </h1>
+                  <span>Accessoire</span>
+                  <div class="flex gap-3">
+                    <p class="text-sm text-red-500 font-bold">35.000f</p>
+                    <span class="text-sm text-gray-400 line-through"
+                      >40.000f</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-2 flex gap-3 p-1 rounded-md">
+                <div class="w-[60px] h-[60px]">
+                  <img
+                    src="./assets/images/products/3.jpg"
+                    alt=""
+                    class="w-full h-full"
+                  />
+                </div>
+                <div>
+                  <h1 class="text-sm font-bold text-gray-800">Parfum luxe</h1>
+                  <span>Beauté</span>
+                  <div class="flex gap-3">
+                    <p class="text-sm text-red-500 font-bold">28.000f</p>
+                    <span class="text-sm text-gray-400 line-through"
+                      >35.000f</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-2 flex gap-3 p-1 rounded-md">
+                <div class="w-[60px] h-[60px]">
+                  <img
+                    src="./assets/images/products/party-wear-1.jpg"
+                    alt=""
+                    class="w-full h-full"
+                  />
+                </div>
+                <div>
+                  <h1 class="text-sm font-bold text-gray-800">
+                    Lunettes design
+                  </h1>
+                  <span>Accessoire</span>
+                  <div class="flex gap-3">
+                    <p class="text-sm text-red-500 font-bold">18.000f</p>
+                    <span class="text-sm text-gray-400 line-through"
+                      >25.000f</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="flex-1 min-w-0 border ml-8">
+          <div class="div">
+            <div class="flex border-b border-gray-300 mb-4">
+              <h2
+                class="py-1 font-bold lg:text-xl text-sm w-[285px] text-center"
+              >
+                New Arrival
+              </h2>
+              <h2
+                class="py-1 font-bold lg:text-xl text-sm w-[285px] text-center"
+              >
+                Top Rated
+              </h2>
+              <h2
+                class="py-1 font-bold lg:text-xl text-sm w-[285px] text-center"
+              >
+                Best Seller
+              </h2>
+            </div>
+          </div>
+          <!-- En-têtes unifiés avec bordure en bas -->
+
+          <!-- Bloc 1 -->
+          <div class="div">
+            <div class="flex gap-10 py-5">
+              <div class="w-[320px] p-2 flex-shrink-0 snap-start">
+                <!-- CONTAINER PRINCIPAL SCROLLABLE -->
+                <div
+                  class="container_principale overflow-x-auto scrollbar-hide snap-x snap-mandatory"
+                >
+                  <div class="flex gap-4 w-max">
+                    <!-- COLONNE 1 - 4 premiers produits -->
+                    <div
+                      class="flex flex-col w-[300px] gap-3 flex-shrink-0 snap-start"
+                    >
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/1.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Chaussures enfants
+                          </h1>
+                          <span>Style</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              15.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >20.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/shoe-2.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Chaussures haut de gamme
+                          </h1>
+                          <span>Style</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              15.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >20.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/clothes-1.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Blouse femme
+                          </h1>
+                          <span>Style</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              15.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >20.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/jacket-1.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Veste hiver
+                          </h1>
+                          <span>Style</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              25.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >30.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- COLONNE 2 - 4 nouveaux produits -->
+                    <div
+                      class="flex flex-col gap-3 w-[300px] flex-shrink-0 snap-start"
+                    >
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/watch-1.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Montre élégante
+                          </h1>
+                          <span>Accessoire</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              45.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >50.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/belt.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Sac cuir premium
+                          </h1>
+                          <span>Accessoire</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              35.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >40.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/3.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Parfum luxe
+                          </h1>
+                          <span>Beauté</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              28.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >35.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/party-wear-1.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Lunettes design
+                          </h1>
+                          <span>Accessoire</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              18.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >25.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bloc 2 -->
+              <div class="w-[320px] p-2 flex-shrink-0 snap-start">
+                <div
+                  class="container_principale overflow-x-auto scrollbar-hide snap-x snap-mandatory"
+                >
+                  <div class="flex gap-3 w-max">
+                    <!-- COLONNE 1 - 4 premiers produits -->
+                    <div
+                      class="flex flex-col w-[300px] gap-3 flex-shrink-0 snap-start"
+                    >
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/icons/dress.svg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Chaussures enfants
+                          </h1>
+                          <span>Style</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              15.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >20.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/icons/tee.svg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Chaussures haut de gamme
+                          </h1>
+                          <span>Style</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              15.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >20.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/icons/shoes.svg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Blouse femme
+                          </h1>
+                          <span>Style</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              15.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >20.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images//icons/jacket.svg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Veste hiver
+                          </h1>
+                          <span>Style</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              25.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >30.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- COLONNE 2 - 4 nouveaux produits -->
+                    <div
+                      class="flex flex-col gap-3 w-[300px] flex-shrink-0 snap-start"
+                    >
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/icons/quotes.svg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Montre élégante
+                          </h1>
+                          <span>Accessoire</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              45.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >50.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/icons/hat.svg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Sac cuir premium
+                          </h1>
+                          <span>Accessoire</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              35.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >40.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/icons/cosmetics.svg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Parfum luxe
+                          </h1>
+                          <span>Beauté</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              28.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >35.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/icons/glasses.svg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Lunettes design
+                          </h1>
+                          <span>Accessoire</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              18.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >25.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Bloc 3 -->
+              <div class="w-[320px] p-2 flex-shrink-0 snap-start">
+                <div
+                  class="container_principale overflow-x-auto scrollbar-hide snap-x snap-mandatory"
+                >
+                  <div class="flex gap-4 w-max">
+                    <!-- COLONNE 1 - 4 premiers produits -->
+                    <div
+                      class="flex flex-col gap-3 w-[300px] flex-shrink-0 snap-start"
+                    >
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/clothes-3.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Chaussures enfants
+                          </h1>
+                          <span>Style</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              15.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >20.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/clothes-1.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Blouse femme
+                          </h1>
+                          <span>Style</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              15.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >20.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/clothes-1.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Blouse femme
+                          </h1>
+                          <span>Style</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              15.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >20.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/3.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Veste hiver
+                          </h1>
+                          <span>Style</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              25.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >30.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- COLONNE 2 - 4 nouveaux produits -->
+                    <div
+                      class="flex flex-col gap-3 w-[300px] flex-shrink-0 snap-start"
+                    >
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/watch-1.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Montre élégante
+                          </h1>
+                          <span>Accessoire</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              45.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >50.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/watch-2.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Sac cuir premium
+                          </h1>
+                          <span>Accessoire</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              35.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >40.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/watch-3.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Parfum luxe
+                          </h1>
+                          <span>Beauté</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              28.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >35.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-2 flex gap-3 p-1 rounded-md">
+                        <div class="w-[60px] h-[60px]">
+                          <img
+                            src="./assets/images/products/watch-4.jpg"
+                            alt=""
+                            class="w-full h-full"
+                          />
+                        </div>
+                        <div>
+                          <h1 class="text-sm font-bold text-gray-800">
+                            Lunettes design
+                          </h1>
+                          <span>Accessoire</span>
+                          <div class="flex gap-3">
+                            <p class="text-sm text-red-500 font-bold">
+                              18.000f
+                            </p>
+                            <span class="text-sm text-gray-400 line-through"
+                              >25.000f</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--Les promos-->
+            <div class="flex-1 min-w-0 border-2 overflow-hidden">
+              <h2 class="text-2xl border-b border-b-gray-400 p-1">
+                Promo Du Jours
+              </h2>
+              <div
+                class="w-full overflow-x-auto scrollbar-hide snap-x snap-mandatory"
+              >
+                <div class="flex gap-6 w-max px-5 py-6">
+                  <!-- Produit 1 (complètement visible) -->
+                  <div
+                    class="flex flex-col md:flex-row w-[80vw] md:w-[80vw] border rounded-lg overflow-hidden bg-white shadow-lg flex-shrink-0 items-center justify-center"
+                  >
+                    <div class="w-full md:w-1/2 lg:w-[400px] flex-shrink-0">
+                      <img
+                        src="/Anon/assets/images/products/shampoo.jpg"
+                        alt="Shampoo reconditioner"
+                        class="w-full h-64 md:h-auto object-cover"
+                      />
+                    </div>
+                    <div class="flex-1 p-4 md:p-6 lg:p-8">
+                      <h2
+                        class="text-lg font-bold md:text-xl lg:text-2xl text-gray-900 mb-4"
+                      >
+                        CHAMPO RECONDITIONER
+                      </h2>
+                      <p class="text-sm text-gray-800 mb-4 leading-relaxed">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                      </p>
+                      <div class="flex gap-4 mb-4">
+                        <p class="text-lg md:text-xl text-[#f7a60f] font-bold">
+                          150.000f
+                        </p>
+                        <span
+                          class="text-gray-700 line-through text-sm md:text-base"
+                          >200.000f</span
+                        >
+                      </div>
+                      <button
+                        class="bg-neutral-600 hover:bg-neutral-700 px-6 py-3 rounded-xl text-white font-bold transition-colors duration-200"
+                      >
+                        Add to Cart
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Produit 2 (partiellement visible) -->
+                  <div
+                    class="flex p-4 flex-col md:flex-row w-[70vw] md:w-[80vw] border rounded-lg overflow-hidden bg-white shadow-lg flex-shrink-0"
+                  >
+                    <div class="w-full md:w-1/2 lg:w-[350px] flex-shrink-0">
+                      <img
+                        src="/Anon/assets/images/products/jewellery-1.jpg"
+                        alt="Bijoux"
+                        class="w-full h-64 md:h-auto object-cover"
+                      />
+                    </div>
+                    <div class="flex-1 p-4 md:p-6 lg:p-8">
+                      <h2
+                        class="text-lg font-bold md:text-xl lg:text-2xl text-gray-900 mb-4"
+                      >
+                        BIJOUX EN OR 18 CARATS
+                      </h2>
+                      <p class="text-sm text-gray-800 mb-4 leading-relaxed">
+                        Collection exclusive de bijoux en or massif.
+                      </p>
+                      <div class="flex gap-4 mb-4">
+                        <p class="text-lg md:text-xl text-[#f7a60f] font-bold">
+                          250.000f
+                        </p>
+                        <span
+                          class="text-gray-700 line-through text-sm md:text-base"
+                          >300.000f</span
+                        >
+                      </div>
+                      <button
+                        class="bg-neutral-600 hover:bg-neutral-700 px-6 py-3 rounded-xl text-white font-bold transition-colors duration-200"
+                      >
+                        Add to Cart
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--Les produist-->
+            <div class="flex-1 min-w-0 border-2 overflow-hidden">
+              <h2 class="text-2xl border-b border-b-gray-400 p-1">
+                News Arrivages
+              </h2>
+              <div class="p-4 grid grid-cols-4 gap-2 flex-wrap">
+                <!--produit-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/jacket-1.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/jacket-2.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--produit2-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/jacket-3.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/jacket-4.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--produit3-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/jacket-5.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/jacket-6.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--4-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/jacket-1.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/jacket-2.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--5-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/clothes-1.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/clothes-2.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--6-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/clothes-3.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/clothes-4.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--7-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/shirt-1.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/shirt-2.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--8-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/shoe-1.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/shoe-1_1.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--9-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/shoe-2.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/shoe-2_1.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--10-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/shoe-4.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/shoe-3.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--11-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/sports-1.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/sports-2.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--12-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/sports-3.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/sports-4.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--13-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/sports-5.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/sports-6.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--14-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/watch-1.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/watch-2.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--15-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/party-wear-1.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/party-wear-2.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--16-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/1.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/2.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--17-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/3.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/4.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--18-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/watch-3.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/watch-4.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--19-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/perfume.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/shampoo.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+                <!--4-->
+                <div
+                  class="container__produit p-3 border w-[250px] flex flex-col items-center rounded-md shadow-md group hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    class="div__imag w-[200px] h-[200px] mb-2 relative overflow-hidden rounded"
+                  >
+                    <!-- Image principale - visible par défaut -->
+                    <img
+                      src="./assets/images/products/jewellery-3.jpg"
+                      alt="jacket face"
+                      class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105"
+                    />
+                    <!-- Image au survol - cachée par défaut -->
+                    <img
+                      src="./assets/images/products/jewellery-2.jpg"
+                      alt="jacket dos"
+                      class="w-full h-full object-cover absolute top-0 left-0 transition-all duration-500 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="div__data p-2">
+                    <h1
+                      class="text-red-500 text-xl font-bold mb-1 group-hover:text-red-600 transition-colors"
+                    >
+                      jacket
+                    </h1>
+                    <p
+                      class="text-sm text-gray-900 group-hover:text-gray-700 transition-colors"
+                    >
+                      Un jacket capable de supporter le froid comme la chaud
+                    </p>
+                    <div class="star text-[#ffa500] mt-1">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <div class="price flex gap-4 mt-2">
+                      <p
+                        class="text-red-500 font-bold group-hover:text-red-600 transition-colors"
+                      >
+                        12.000fca
+                      </p>
+                      <p class="text-gray-400 line-through">15.000fca</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--Baise sellaire + promos-->
+      <div class="container px-16 mt-8 sticky-container">
+        <div class="flex gap-8 items-start">
+          <div class="w-[300px] sticky top-4 sticky-sidebar">
+            <div
+              class="flex border py-6 border-gray-600 p-3 flex-col gap-3 w-[300px] flex-shrink-0 snap-start"
+            >
+              <h2 class="text-gra-900 text-sm font-bold">Best Seller</h2>
+              <div class="border-2 flex gap-3 p-1 rounded-md">
+                <div class="w-[60px] h-[60px]">
+                  <img
+                    src="./assets/images/products/watch-1.jpg"
+                    alt=""
+                    class="w-full h-full"
+                  />
+                </div>
+                <div>
+                  <h1 class="text-sm font-bold text-gray-800">
+                    Montre élégante
+                  </h1>
+                  <span>Accessoire</span>
+                  <div class="flex gap-3">
+                    <p class="text-sm text-red-500 font-bold">45.000f</p>
+                    <span class="text-sm text-gray-400 line-through"
+                      >50.000f</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-2 flex gap-3 p-1 rounded-md">
+                <div class="w-[60px] h-[60px]">
+                  <img
+                    src="./assets/images/products/belt.jpg"
+                    alt=""
+                    class="w-full h-full"
+                  />
+                </div>
+                <div>
+                  <h1 class="text-sm font-bold text-gray-800">
+                    Sac cuir premium
+                  </h1>
+                  <span>Accessoire</span>
+                  <div class="flex gap-3">
+                    <p class="text-sm text-red-500 font-bold">35.000f</p>
+                    <span class="text-sm text-gray-400 line-through"
+                      >40.000f</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-2 flex gap-3 p-1 rounded-md">
+                <div class="w-[60px] h-[60px]">
+                  <img
+                    src="./assets/images/products/3.jpg"
+                    alt=""
+                    class="w-full h-full"
+                  />
+                </div>
+                <div>
+                  <h1 class="text-sm font-bold text-gray-800">Parfum luxe</h1>
+                  <span>Beauté</span>
+                  <div class="flex gap-3">
+                    <p class="text-sm text-red-500 font-bold">28.000f</p>
+                    <span class="text-sm text-gray-400 line-through"
+                      >35.000f</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-2 flex gap-3 p-1 rounded-md">
+                <div class="w-[60px] h-[60px]">
+                  <img
+                    src="./assets/images/products/party-wear-1.jpg"
+                    alt=""
+                    class="w-full h-full"
+                  />
+                </div>
+                <div>
+                  <h1 class="text-sm font-bold text-gray-800">
+                    Lunettes design
+                  </h1>
+                  <span>Accessoire</span>
+                  <div class="flex gap-3">
+                    <p class="text-sm text-red-500 font-bold">18.000f</p>
+                    <span class="text-sm text-gray-400 line-through"
+                      >25.000f</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-1 min-w-0 border-2 overflow-hidden ml-8">
+            <h2 class="text-2xl border-b border-b-gray-400 p-1">
+              Promo Du Jours
+            </h2>
+            <div
+              class="w-full overflow-x-auto scrollbar-hide snap-x snap-mandatory"
+            >
+              <div class="flex gap-6 w-max px-5 py-6">
+                <!-- Produit 1 (complètement visible) -->
+                <div
+                  class="flex flex-col md:flex-row w-[80vw] md:w-[80vw] border rounded-lg overflow-hidden bg-white shadow-lg flex-shrink-0 items-center justify-center"
+                >
+                  <div class="w-full md:w-1/2 lg:w-[400px] flex-shrink-0">
+                    <img
+                      src="/Anon/assets/images/products/shampoo.jpg"
+                      alt="Shampoo reconditioner"
+                      class="w-full h-64 md:h-auto object-cover"
+                    />
+                  </div>
+                  <div class="flex-1 p-4 md:p-6 lg:p-8">
+                    <h2
+                      class="text-lg font-bold md:text-xl lg:text-2xl text-gray-900 mb-4"
+                    >
+                      CHAMPO RECONDITIONER
+                    </h2>
+                    <p class="text-sm text-gray-800 mb-4 leading-relaxed">
+                      Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    </p>
+                    <div class="flex gap-4 mb-4">
+                      <p class="text-lg md:text-xl text-[#f7a60f] font-bold">
+                        150.000f
+                      </p>
+                      <span
+                        class="text-gray-700 line-through text-sm md:text-base"
+                        >200.000f</span
+                      >
+                    </div>
+                    <button
+                      class="bg-neutral-600 hover:bg-neutral-700 px-6 py-3 rounded-xl text-white font-bold transition-colors duration-200"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Produit 2 (partiellement visible) -->
+                <div
+                  class="flex p-4 flex-col md:flex-row w-[70vw] md:w-[80vw] border rounded-lg overflow-hidden bg-white shadow-lg flex-shrink-0"
+                >
+                  <div class="w-full md:w-1/2 lg:w-[350px] flex-shrink-0">
+                    <img
+                      src="/Anon/assets/images/products/jewellery-1.jpg"
+                      alt="Bijoux"
+                      class="w-full h-64 md:h-auto object-cover"
+                    />
+                  </div>
+                  <div class="flex-1 p-4 md:p-6 lg:p-8">
+                    <h2
+                      class="text-lg font-bold md:text-xl lg:text-2xl text-gray-900 mb-4"
+                    >
+                      BIJOUX EN OR 18 CARATS
+                    </h2>
+                    <p class="text-sm text-gray-800 mb-4 leading-relaxed">
+                      Collection exclusive de bijoux en or massif.
+                    </p>
+                    <div class="flex gap-4 mb-4">
+                      <p class="text-lg md:text-xl text-[#f7a60f] font-bold">
+                        250.000f
+                      </p>
+                      <span
+                        class="text-gray-700 line-through text-sm md:text-base"
+                        >300.000f</span
+                      >
+                    </div>
+                    <button
+                      class="bg-neutral-600 hover:bg-neutral-700 px-6 py-3 rounded-xl text-white font-bold transition-colors duration-200"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--Script pour le js-->
+    <script src="assets/js/script.js"></script>
+    <!--SCRIPT POUR LA GENERATIONS D'ICONE-->
+
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+
+    <!--Script pour ouvrir/fermer les sous-catégories-->
+    <script>
+      const categories = document.querySelectorAll(".toggle-category");
+      categories.forEach((element) => {
+        element.addEventListener("click", () => {
+          const list = element.nextElementSibling;
+          const icon = element.querySelector("i");
+
+          categories.forEach((otherHeader) => {
+            const otherList = otherHeader.nextElementSibling;
+            const otherIcon = otherHeader.querySelector("i");
+            if (otherList !== list) {
+              otherList.classList.add("hidden");
+              otherIcon.classList.remove("ri-subtract-line");
+              otherIcon.classList.add("ri-add-line");
+            }
+          });
+          list.classList.toggle("hidden");
+          icon.classList.toggle("ri-add-line");
+          icon.classList.toggle("ri-subtract-line");
+        });
+      });
+    </script>
+  </body>
+</html>
